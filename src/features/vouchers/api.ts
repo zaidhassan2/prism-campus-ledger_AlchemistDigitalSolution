@@ -9,7 +9,7 @@ export const vouchersApi = {
   list: () => delay<Voucher[]>(db.vouchers.map(hydrateVoucher)),
   months: () => delay<string[]>(db.months),
   previewCount: (month: string, classSection?: string) => delay(eligible(month, classSection).length, 150),
-  generate: async ({ month, classSection }: { month: string; classSection?: string }) => {
+  generate: async ({ month, classSection }: { month: string; classSection?: string | undefined }) => {
     const created: VoucherRecord[] = eligible(month, classSection).map((s, i) => ({
       id: `v${Date.now()}${i}`, voucherNo: voucherNumber(month, db.vouchers.length + i + 1),
       studentId: s.id, month, amount: s.monthlyFee, paidAmount: 0, dueDate: `${month}-10`,

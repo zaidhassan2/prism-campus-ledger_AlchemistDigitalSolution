@@ -8,7 +8,7 @@ export interface Column<T> { header: string; cell: (row: T) => ReactNode; classN
 
 interface Props<T> {
   rows: T[] | undefined; columns: Column<T>[]; rowKey: (r: T) => string; pageSize?: number; empty?: string;
-  onRowClick?: (r: T) => void; loading?: boolean; error?: unknown; onRetry?: () => void;
+  onRowClick?: (r: T) => void; loading?: boolean; error?: unknown; onRetry?: (() => void) | undefined;
 }
 
 export function DataTable<T>({ rows = [], columns, rowKey, pageSize = 10, empty = "No records found", onRowClick, loading, error, onRetry }: Props<T>) {

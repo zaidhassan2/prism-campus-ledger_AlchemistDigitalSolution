@@ -42,7 +42,7 @@ export function formatPKR(n: number) {
   return "PKR " + Math.round(n).toLocaleString("en-PK");
 }
 export function monthLabel(m: string) {
-  const [y, mm] = m.split("-").map(Number);
+  const [y = 2026, mm = 1] = m.split("-").map(Number);
   return new Date(y, mm - 1, 1).toLocaleString("en-US", { month: "long", year: "numeric" });
 }
 export function formatDate(d: string) {

@@ -10,7 +10,7 @@ export interface Student {
   guardianName: string;
   guardianContact: string;
 }
-export type StudentInput = Omit<Student, "id"> & { id?: string };
+export type StudentInput = Omit<Student, "id"> & { id?: string | undefined };
 
 /** Stored voucher record (what the backend persists). */
 export interface VoucherRecord {
@@ -37,7 +37,7 @@ export interface PaymentRecord {
   amount: number;
   paymentMethod: PaymentMethod;
   paymentDate: string;
-  notes?: string;
+  notes?: string | undefined;
 }
 export interface Payment extends PaymentRecord {
   student: Student;

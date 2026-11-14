@@ -3,7 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-export function Field({ label, error, children, htmlFor }: { label: string; error?: string | null; children: ReactNode; htmlFor?: string }) {
+export function Field({ label, error, children, htmlFor }: { label: string; error?: string | null | undefined; children: ReactNode; htmlFor?: string | undefined }) {
   return (
     <div className="space-y-1.5">
       <Label htmlFor={htmlFor} className="text-xs font-semibold text-muted-foreground">{label}</Label>

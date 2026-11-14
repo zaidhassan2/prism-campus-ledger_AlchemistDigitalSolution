@@ -9,7 +9,7 @@ export function EmptyState({ message }: { message: string }) {
     </div>
   );
 }
-export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
+export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: (() => void) | undefined }) {
   return (
     <div className="surface flex flex-col items-center gap-3 py-14 text-center">
       <span className="grid size-12 place-items-center rounded-full bg-danger-soft text-danger"><AlertCircle className="size-5" /></span>

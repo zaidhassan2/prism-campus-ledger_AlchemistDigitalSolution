@@ -14,7 +14,7 @@ export function PrintActions() {
   );
 }
 
-export function PrintDialog({ voucher, payment, open, onOpenChange }: { voucher: Voucher | null; payment?: Payment; open: boolean; onOpenChange: (o: boolean) => void }) {
+export function PrintDialog({ voucher, payment, open, onOpenChange }: { voucher: Voucher | null; payment?: Payment | undefined; open: boolean; onOpenChange: (o: boolean) => void }) {
   return (
     <Modal size="lg" open={open} onOpenChange={onOpenChange} title={payment ? "Payment Receipt" : "Fee Challan"}>
       {voucher && <FeeDocument voucher={voucher} payment={payment} />}

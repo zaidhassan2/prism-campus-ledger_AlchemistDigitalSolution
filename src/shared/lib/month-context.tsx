@@ -3,7 +3,7 @@ import { MONTHS } from "@/shared/api/mock-data";
 
 const Ctx = createContext<{ month: string; setMonth: (m: string) => void } | null>(null);
 export function MonthProvider({ children }: { children: ReactNode }) {
-  const [month, setMonth] = useState(MONTHS[MONTHS.length - 1]);
+  const [month, setMonth] = useState(MONTHS[MONTHS.length - 1]!);
   return <Ctx.Provider value={{ month, setMonth }}>{children}</Ctx.Provider>;
 }
 export function useSelectedMonth() {

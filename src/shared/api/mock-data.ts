@@ -17,7 +17,7 @@ const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
 export const mockStudents: Student[] = first.map((f, i) => {
   const l = last[i % last.length];
-  const cls = CLASSES[i % CLASSES.length];
+  const cls = CLASSES[i % CLASSES.length]!;
   return {
     id: `s${i + 1}`,
     fullName: `${f} ${l}`,
@@ -46,7 +46,7 @@ MONTHS.forEach((m, mi) => {
     if (paid > 0) {
       v.paidAmount = paid;
       const day = String(1 + Math.floor(rnd() * (isCurrent ? 13 : 25))).padStart(2, "0");
-      mockPayments.push({ id: `p${rSeq}`, receiptNo: receiptNumber(2026, rSeq), voucherId: v.id, studentId: s.id, amount: paid, paymentMethod: methods[Math.floor(rnd() * 3)], paymentDate: `${m}-${day}` });
+      mockPayments.push({ id: `p${rSeq}`, receiptNo: receiptNumber(2026, rSeq), voucherId: v.id, studentId: s.id, amount: paid, paymentMethod: methods[Math.floor(rnd() * 3)]!, paymentDate: `${m}-${day}` });
       rSeq++;
     }
     mockVouchers.push(v);
