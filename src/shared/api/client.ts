@@ -1,5 +1,16 @@
-export const API_BASE_URL =
-  (import.meta.env["VITE_API_URL"] as string | undefined) || "http://localhost:5000/api/v1";
+// Read and sanitize VITE_API_URL
+const rawBaseUrl =
+  (import.meta.env["VITE_API_URL"] as string | undefined)?.trim() || "http://localhost:5000/api/v1";
+
+// Remove any trailing slashes
+const cleanBase = rawBaseUrl.replace(/\/+$/, "");
+
+// Ensure URL points to /api/v1 regardless of whether the user included it or omitted it
+export const API_BASE_URL = cleanBase.endsWith("/api/v1")
+  ? cleanBase
+  : cleanBase.endsWith("/api")
+    ? `${cleanBase}/v1`
+    : `${cleanBase}/api/v1`;
 
 export const USE_MOCKS = (import.meta.env["VITE_USE_MOCKS"] as string | undefined) === "true";
 
@@ -27,7 +38,9 @@ interface RequestOptions extends RequestInit {
 export async function apiClient<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
   const { params, headers: customHeaders, ...fetchOptions } = options;
 
-  let url = `${API_BASE_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
+  // Normalize endpoint so there are never double slashes
+  const cleanEndpoint = endpoint.replace(/^\/+/, "");
+  let url = `${API_BASE_URL}/${cleanEndpoint}`;
 
   if (params) {
     const searchParams = new URLSearchParams();

@@ -23,21 +23,32 @@ app.set("trust proxy", 1);
 app.use(helmet());
 
 // Cross-Origin Resource Sharing
-const allowedOrigins = (env.CLIENT_ORIGIN || "http://localhost:3000,http://localhost:5173")
+const rawOrigins = (env.CLIENT_ORIGIN || "http://localhost:3000,http://localhost:5173")
   .split(",")
-  .map((o) => o.trim());
+  .map((o) => o.trim().replace(/\/+$/, ""));
 
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow requests with no origin (mobile apps, curl, server-to-server) or matching allowed list
-    if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes("*")) {
+    // Allow requests with no origin (mobile apps, curl, server-to-server)
+    if (!origin) return callback(null, true);
+
+    const cleanOrigin = origin.replace(/\/+$/, "");
+
+    // Allow wildcard, direct match, or any .vercel.app deployment
+    if (
+      rawOrigins.includes("*") ||
+      rawOrigins.includes(cleanOrigin) ||
+      cleanOrigin.endsWith(".vercel.app")
+    ) {
       return callback(null, true);
     }
-    return callback(new Error(`CORS blocked request from origin: ${origin}`));
+
+    // Rather than throwing and failing preflight without headers, return false
+    return callback(null, false);
   },
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
+  allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With", "Accept"],
   preflightContinue: false,
   optionsSuccessStatus: 204,
 };
@@ -68,13 +79,19 @@ app.get("/health", (req, res) => {
   });
 });
 
-// Mount Feature Modules under /api/v1
-app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/students", studentsRoutes);
-app.use("/api/v1/vouchers", vouchersRoutes);
-app.use("/api/v1/payments", paymentsRoutes);
-app.use("/api/v1/dashboard", dashboardRoutes);
-app.use("/api/v1/reports", dashboardRoutes); // Alias for /reports/summary
+// Mount Feature Modules under /api/v1 (primary) as well as /api and / for resilient routing
+const mountModules = (prefix) => {
+  app.use(`${prefix}/auth`, authRoutes);
+  app.use(`${prefix}/students`, studentsRoutes);
+  app.use(`${prefix}/vouchers`, vouchersRoutes);
+  app.use(`${prefix}/payments`, paymentsRoutes);
+  app.use(`${prefix}/dashboard`, dashboardRoutes);
+  app.use(`${prefix}/reports`, dashboardRoutes);
+};
+
+mountModules("/api/v1");
+mountModules("/api");
+mountModules("");
 
 // 404 Route Handler
 app.use((req, res, next) => {
