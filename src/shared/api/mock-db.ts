@@ -11,7 +11,8 @@ export const db = {
   today: TODAY,
 };
 
-export const delay = <T,>(value: T, ms = 350) => new Promise<T>((r) => setTimeout(() => r(structuredClone(value)), ms));
+export const delay = <T>(value: T, ms = 350) =>
+  new Promise<T>((r) => setTimeout(() => r(structuredClone(value)), ms));
 
 export function hydrateVoucher(r: VoucherRecord): Voucher {
   const s = db.students.find((x) => x.id === r.studentId)!;

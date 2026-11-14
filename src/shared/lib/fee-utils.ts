@@ -8,7 +8,10 @@ export function remainingBalance(v: Pick<VoucherRecord, "amount" | "paidAmount">
   return Math.max(0, v.amount - v.paidAmount);
 }
 
-export function voucherStatus(v: Pick<VoucherRecord, "amount" | "paidAmount" | "dueDate">, today: string): VoucherStatus {
+export function voucherStatus(
+  v: Pick<VoucherRecord, "amount" | "paidAmount" | "dueDate">,
+  today: string,
+): VoucherStatus {
   if (v.paidAmount >= v.amount) return "Paid";
   if (v.paidAmount > 0) return "Partial";
   if (today > v.dueDate) return "Overdue";
@@ -22,7 +25,12 @@ export function toVoucher(r: VoucherRecord, student: Student, today: string): Vo
 export function monthTotals(vouchers: Pick<VoucherRecord, "amount" | "paidAmount">[]) {
   const expected = vouchers.reduce((a, v) => a + v.amount, 0);
   const collected = vouchers.reduce((a, v) => a + v.paidAmount, 0);
-  return { expected, collected, pending: expected - collected, percent: expected ? Math.round((collected / expected) * 100) : 0 };
+  return {
+    expected,
+    collected,
+    pending: expected - collected,
+    percent: expected ? Math.round((collected / expected) * 100) : 0,
+  };
 }
 
 export function receiptNumber(year: number, seq: number) {
@@ -46,8 +54,16 @@ export function monthLabel(m: string) {
   return new Date(y, mm - 1, 1).toLocaleString("en-US", { month: "long", year: "numeric" });
 }
 export function formatDate(d: string) {
-  return new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  return new Date(d + "T00:00:00").toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 }
 export function initials(name: string) {
-  return name.split(" ").map((x) => x[0]).slice(0, 2).join("");
+  return name
+    .split(" ")
+    .map((x) => x[0])
+    .slice(0, 2)
+    .join("");
 }

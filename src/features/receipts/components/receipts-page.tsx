@@ -1,48 +1,253 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { Printer, Search, FileText } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { NativeSelect, PageHeader } from "@/shared/ui/form";
-import { TableSkeleton } from "@/shared/ui/states";
-import { EmptyState } from "@/shared/ui/states";
-import { formatPKR } from "@/shared/lib/fee-utils";
+import { DataTable } from "@/shared/ui/data-table";
+import { PageHeader } from "@/shared/ui/form";
+import { StatusBadge } from "@/shared/ui/status-badge";
+import { PaymentMethodBadge } from "@/shared/ui/payment-method";
+import { formatDate, formatPKR, monthLabel } from "@/shared/lib/fee-utils";
+import type { Payment, Voucher } from "@/shared/lib/types";
 import { usePayments } from "@/features/payments/hooks";
 import { useVouchers } from "@/features/vouchers/hooks";
-import { FeeDocument } from "./fee-document";
-import { PrintActions } from "./print-dialog";
+import { PrintDialog } from "./print-dialog";
 
 export function ReceiptsPage() {
   const [tab, setTab] = useState<"receipt" | "challan">("receipt");
   const [q, setQ] = useState("");
-  const [sel, setSel] = useState("");
-  const pq = usePayments(), vq = useVouchers();
-  const list = useMemo(() => {
+  const [activeReceipt, setActiveReceipt] = useState<Payment | null>(null);
+  const [activeChallan, setActiveChallan] = useState<Voucher | null>(null);
+
+  const pq = usePayments();
+  const vq = useVouchers();
+
+  const receipts = useMemo(() => {
     const ql = q.toLowerCase();
-    return tab === "receipt"
-      ? (pq.data ?? []).filter((p) => (p.receiptNo + p.student.fullName).toLowerCase().includes(ql)).map((p) => ({ id: p.id, label: `${p.receiptNo} · ${p.student.fullName} · ${formatPKR(p.amount)}` }))
-      : (vq.data ?? []).filter((v) => v.remainingBalance > 0 && (v.voucherNo + v.student.fullName).toLowerCase().includes(ql)).map((v) => ({ id: v.id, label: `${v.voucherNo} · ${v.student.fullName} · ${formatPKR(v.remainingBalance)}` }));
-  }, [tab, q, pq.data, vq.data]);
-  useEffect(() => { if (!list.find((x) => x.id === sel)) setSel(list[0]?.id ?? ""); }, [list, sel]);
-  const payment = tab === "receipt" ? pq.data?.find((p) => p.id === sel) : undefined;
-  const voucher = tab === "receipt" ? payment?.voucher : vq.data?.find((v) => v.id === sel);
+    return (pq.data ?? []).filter(
+      (p) =>
+        p.receiptNo.toLowerCase().includes(ql) ||
+        p.student.fullName.toLowerCase().includes(ql) ||
+        p.student.rollNumber.toLowerCase().includes(ql) ||
+        p.student.classSection.toLowerCase().includes(ql),
+    );
+  }, [pq.data, q]);
+
+  const challans = useMemo(() => {
+    const ql = q.toLowerCase();
+    return (vq.data ?? []).filter(
+      (v) =>
+        v.remainingBalance > 0 &&
+        (v.voucherNo.toLowerCase().includes(ql) ||
+          v.student.fullName.toLowerCase().includes(ql) ||
+          v.student.rollNumber.toLowerCase().includes(ql) ||
+          v.student.classSection.toLowerCase().includes(ql)),
+    );
+  }, [vq.data, q]);
 
   return (
-    <div>
-      <PageHeader title="Reports & Receipts" subtitle="Print receipts for payments or challans for unpaid vouchers" />
-      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
-        <div className="surface space-y-3 p-4">
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
-            {(["receipt", "challan"] as const).map((t) => (
-              <button key={t} onClick={() => setTab(t)} className={"rounded-md py-1.5 text-sm font-medium transition " + (tab === t ? "bg-card shadow-sm" : "text-muted-foreground")}>{t === "receipt" ? "Receipts" : "Challans"}</button>
-            ))}
-          </div>
-          <Input placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />
-          <NativeSelect size={12} className="h-auto py-1" value={sel} onChange={(e) => setSel(e.target.value)}>
-            {list.slice(0, 200).map((x) => <option key={x.id} value={x.id} className="rounded px-2 py-1.5">{x.label}</option>)}
-          </NativeSelect>
+    <div className="space-y-4">
+      <PageHeader
+        title="Reports & Receipts"
+        subtitle={
+          tab === "receipt"
+            ? `${receipts.length} recent receipts available to view or print`
+            : `${challans.length} unpaid challans ready for collection or print`
+        }
+      />
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-lg border bg-muted p-1 text-sm font-medium">
+          <button
+            type="button"
+            onClick={() => {
+              setTab("receipt");
+              setQ("");
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+              tab === "receipt"
+                ? "bg-card text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Printer className="size-3.5" />
+            Recent Receipts ({pq.data?.length ?? 0})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTab("challan");
+              setQ("");
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+              tab === "challan"
+                ? "bg-card text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <FileText className="size-3.5" />
+            Unpaid Fee Challans ({challans.length})
+          </button>
         </div>
-        <div className="space-y-4">
-          {pq.isLoading || vq.isLoading ? <TableSkeleton /> : voucher ? (<><PrintActions /><FeeDocument voucher={voucher} payment={payment} /></>) : <div className="surface"><EmptyState message="Nothing to print" /></div>}
+
+        <div className="relative w-full sm:w-72">
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            className="bg-card pl-9 text-sm"
+            placeholder={
+              tab === "receipt"
+                ? "Search receipt, student or class…"
+                : "Search voucher, student or class…"
+            }
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
         </div>
       </div>
+
+      {tab === "receipt" ? (
+        <DataTable
+          loading={pq.isLoading}
+          error={pq.error}
+          onRetry={pq.refetch}
+          rows={receipts}
+          rowKey={(p) => p.id}
+          empty="No receipts found matching your search"
+          pageSize={10}
+          columns={[
+            {
+              header: "Receipt No.",
+              cell: (p) => (
+                <span className="font-medium font-mono text-xs md:text-sm">{p.receiptNo}</span>
+              ),
+            },
+            {
+              header: "Student",
+              cell: (p) => (
+                <div>
+                  <p className="font-medium">{p.student.fullName}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {p.student.rollNumber} · {p.student.classSection}
+                  </p>
+                </div>
+              ),
+            },
+            {
+              header: "Voucher Month",
+              cell: (p) => monthLabel(p.voucher.month),
+            },
+            {
+              header: "Amount Paid",
+              cell: (p) => (
+                <span className="tabular font-medium text-success">{formatPKR(p.amount)}</span>
+              ),
+            },
+            {
+              header: "Method",
+              cell: (p) => <PaymentMethodBadge method={p.paymentMethod} />,
+            },
+            {
+              header: "Payment Date",
+              cell: (p) => (
+                <span className="text-muted-foreground">{formatDate(p.paymentDate)}</span>
+              ),
+            },
+            {
+              header: "Action",
+              className: "text-right",
+              cell: (p) => (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setActiveReceipt(p)}
+                  className="gap-1.5"
+                >
+                  <Printer className="size-3.5" />
+                  Print
+                </Button>
+              ),
+            },
+          ]}
+        />
+      ) : (
+        <DataTable
+          loading={vq.isLoading}
+          error={vq.error}
+          onRetry={vq.refetch}
+          rows={challans}
+          rowKey={(v) => v.id}
+          empty="No unpaid challans found matching your search"
+          pageSize={10}
+          columns={[
+            {
+              header: "Voucher No.",
+              cell: (v) => (
+                <span className="font-medium font-mono text-xs md:text-sm">{v.voucherNo}</span>
+              ),
+            },
+            {
+              header: "Student",
+              cell: (v) => (
+                <div>
+                  <p className="font-medium">{v.student.fullName}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {v.student.rollNumber} · {v.student.classSection}
+                  </p>
+                </div>
+              ),
+            },
+            {
+              header: "Month",
+              cell: (v) => monthLabel(v.month),
+            },
+            {
+              header: "Remaining Dues",
+              cell: (v) => (
+                <span className="tabular font-semibold text-danger">
+                  {formatPKR(v.remainingBalance)}
+                </span>
+              ),
+            },
+            {
+              header: "Due Date",
+              cell: (v) => <span className="text-muted-foreground">{formatDate(v.dueDate)}</span>,
+            },
+            {
+              header: "Status",
+              cell: (v) => <StatusBadge status={v.status} />,
+            },
+            {
+              header: "Action",
+              className: "text-right",
+              cell: (v) => (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setActiveChallan(v)}
+                  className="gap-1.5"
+                >
+                  <Printer className="size-3.5" />
+                  Print Challan
+                </Button>
+              ),
+            },
+          ]}
+        />
+      )}
+
+      {/* Print receipt modal */}
+      <PrintDialog
+        open={!!activeReceipt}
+        onOpenChange={(open) => !open && setActiveReceipt(null)}
+        voucher={activeReceipt?.voucher ?? null}
+        payment={activeReceipt ?? undefined}
+      />
+
+      {/* Print fee challan modal */}
+      <PrintDialog
+        open={!!activeChallan}
+        onOpenChange={(open) => !open && setActiveChallan(null)}
+        voucher={activeChallan}
+      />
     </div>
   );
 }

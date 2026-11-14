@@ -8,13 +8,22 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+server/node_modules
 dist
 dist-ssr
 .output
 .vinxi
 .tanstack/**
 .nitro
-*.local
+
+# Environment variable files — never commit secrets
+.env
+.env.local
+.env.*.local
+server/.env
+
+# Vercel local config
+.vercel/
 
 # Wrangler / Cloudflare
 .wrangler/

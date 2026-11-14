@@ -4,14 +4,35 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { EmptyState, ErrorState, TableSkeleton } from "./states";
 
-export interface Column<T> { header: string; cell: (row: T) => ReactNode; className?: string }
-
-interface Props<T> {
-  rows: T[] | undefined; columns: Column<T>[]; rowKey: (r: T) => string; pageSize?: number; empty?: string;
-  onRowClick?: (r: T) => void; loading?: boolean; error?: unknown; onRetry?: (() => void) | undefined;
+export interface Column<T> {
+  header: string;
+  cell: (row: T) => ReactNode;
+  className?: string;
 }
 
-export function DataTable<T>({ rows = [], columns, rowKey, pageSize = 10, empty = "No records found", onRowClick, loading, error, onRetry }: Props<T>) {
+interface Props<T> {
+  rows: T[] | undefined;
+  columns: Column<T>[];
+  rowKey: (r: T) => string;
+  pageSize?: number;
+  empty?: string;
+  onRowClick?: (r: T) => void;
+  loading?: boolean;
+  error?: unknown;
+  onRetry?: (() => void) | undefined;
+}
+
+export function DataTable<T>({
+  rows = [],
+  columns,
+  rowKey,
+  pageSize = 10,
+  empty = "No records found",
+  onRowClick,
+  loading,
+  error,
+  onRetry,
+}: Props<T>) {
   const [page, setPage] = useState(0);
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
   useEffect(() => setPage(0), [rows.length]);
@@ -24,12 +45,35 @@ export function DataTable<T>({ rows = [], columns, rowKey, pageSize = 10, empty 
       <div className="max-h-[620px] overflow-auto">
         <table className="w-full text-sm">
           <thead className="sticky top-0 z-10 bg-muted/95 backdrop-blur">
-            <tr className="border-b">{columns.map((c, i) => <th key={i} className={cn("whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground", c.className)}>{c.header}</th>)}</tr>
+            <tr className="border-b">
+              {columns.map((c, i) => (
+                <th
+                  key={i}
+                  className={cn(
+                    "whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground",
+                    c.className,
+                  )}
+                >
+                  {c.header}
+                </th>
+              ))}
+            </tr>
           </thead>
           <tbody>
             {slice.map((r) => (
-              <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={cn("border-b transition-colors last:border-0 hover:bg-accent/50", onRowClick && "cursor-pointer")}>
-                {columns.map((c, i) => <td key={i} className={cn("whitespace-nowrap px-4 py-3", c.className)}>{c.cell(r)}</td>)}
+              <tr
+                key={rowKey(r)}
+                onClick={onRowClick ? () => onRowClick(r) : undefined}
+                className={cn(
+                  "border-b transition-colors last:border-0 hover:bg-accent/50",
+                  onRowClick && "cursor-pointer",
+                )}
+              >
+                {columns.map((c, i) => (
+                  <td key={i} className={cn("whitespace-nowrap px-4 py-3", c.className)}>
+                    {c.cell(r)}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
@@ -38,11 +82,32 @@ export function DataTable<T>({ rows = [], columns, rowKey, pageSize = 10, empty 
       </div>
       {rows.length > 0 && (
         <div className="flex items-center justify-between border-t px-4 py-3 text-sm text-muted-foreground">
-          <span>Showing {page * pageSize + 1}–{Math.min(rows.length, (page + 1) * pageSize)} of {rows.length}</span>
+          <span>
+            Showing {page * pageSize + 1}–{Math.min(rows.length, (page + 1) * pageSize)} of{" "}
+            {rows.length}
+          </span>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="icon" disabled={page === 0} onClick={() => setPage(page - 1)} aria-label="Previous page"><ChevronLeft /></Button>
-            <span className="tabular">{page + 1} / {pages}</span>
-            <Button variant="outline" size="icon" disabled={page >= pages - 1} onClick={() => setPage(page + 1)} aria-label="Next page"><ChevronRight /></Button>
+            <Button
+              variant="outline"
+              size="icon"
+              disabled={page === 0}
+              onClick={() => setPage(page - 1)}
+              aria-label="Previous page"
+            >
+              <ChevronLeft />
+            </Button>
+            <span className="tabular">
+              {page + 1} / {pages}
+            </span>
+            <Button
+              variant="outline"
+              size="icon"
+              disabled={page >= pages - 1}
+              onClick={() => setPage(page + 1)}
+              aria-label="Next page"
+            >
+              <ChevronRight />
+            </Button>
           </div>
         </div>
       )}

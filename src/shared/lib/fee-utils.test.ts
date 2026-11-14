@@ -12,10 +12,18 @@ describe("fee rules", () => {
   });
   it("status: paid, partial, overdue, pending", () => {
     const due = "2026-11-10";
-    expect(voucherStatus({ amount: 100, paidAmount: 100, dueDate: due }, "2026-11-20")).toBe("Paid");
-    expect(voucherStatus({ amount: 100, paidAmount: 40, dueDate: due }, "2026-11-20")).toBe("Partial");
-    expect(voucherStatus({ amount: 100, paidAmount: 0, dueDate: due }, "2026-11-20")).toBe("Overdue");
-    expect(voucherStatus({ amount: 100, paidAmount: 0, dueDate: due }, "2026-11-05")).toBe("Pending");
+    expect(voucherStatus({ amount: 100, paidAmount: 100, dueDate: due }, "2026-11-20")).toBe(
+      "Paid",
+    );
+    expect(voucherStatus({ amount: 100, paidAmount: 40, dueDate: due }, "2026-11-20")).toBe(
+      "Partial",
+    );
+    expect(voucherStatus({ amount: 100, paidAmount: 0, dueDate: due }, "2026-11-20")).toBe(
+      "Overdue",
+    );
+    expect(voucherStatus({ amount: 100, paidAmount: 0, dueDate: due }, "2026-11-05")).toBe(
+      "Pending",
+    );
   });
   it("phone format", () => {
     expect(PK_PHONE.test("0300-1234567")).toBe(true);

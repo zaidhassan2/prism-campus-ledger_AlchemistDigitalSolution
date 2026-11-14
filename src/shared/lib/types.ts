@@ -43,6 +43,14 @@ export interface Payment extends PaymentRecord {
   student: Student;
   voucher: Voucher;
 }
-export type PaymentInput = Pick<PaymentRecord, "voucherId" | "amount" | "paymentMethod" | "paymentDate" | "notes">;
+export type PaymentInput = Pick<
+  PaymentRecord,
+  "voucherId" | "amount" | "paymentMethod" | "paymentDate" | "notes"
+>;
 
-export interface User { name: string; role: string }
+export interface User {
+  name: string;
+  role: string;
+  email?: string;
+  avatar?: string;
+}
