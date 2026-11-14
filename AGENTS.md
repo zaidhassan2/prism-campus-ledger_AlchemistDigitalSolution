@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Features live in `src/features/<name>/` (api.ts, hooks.ts, components/); shared UI in `src/shared/ui`, so domains stay isolated.
+- Components never call APIs directly: pages use React Query hooks, hooks call `*Api` async functions backed by `src/shared/api/mock-db.ts`, so real HTTP can be swapped in per api.ts.
+- All business calculations (balance, status, totals, numbering, validation) live in `src/shared/lib/fee-utils.ts` so they can move to the backend.
+- Design tokens (colors, fonts, radii, shadows) live only in `src/styles.css`; dark theme is added by a `.dark` block overriding the same variables.

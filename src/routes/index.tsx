@@ -1,23 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { DashboardPage } from "@/features/dashboard/components/dashboard-page";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({ meta: [
+    { title: "Dashboard — FeeDesk" },
+    { name: "description", content: "Monthly fee collection overview, defaulters and recent payments." },
+    { property: "og:title", content: "Dashboard — FeeDesk" },
+      { property: "og:type", content: "website" },
+    { property: "og:description", content: "Monthly fee collection overview, defaulters and recent payments." },
+  ] }),
+  component: DashboardPage,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
