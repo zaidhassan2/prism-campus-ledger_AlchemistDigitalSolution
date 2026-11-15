@@ -12,8 +12,6 @@ export const API_BASE_URL = cleanBase.endsWith("/api/v1")
     ? `${cleanBase}/v1`
     : `${cleanBase}/api/v1`;
 
-export const USE_MOCKS = (import.meta.env["VITE_USE_MOCKS"] as string | undefined) === "true";
-
 export const TOKEN_STORAGE_KEY = "feedesk_auth_token";
 export const USER_STORAGE_KEY = "feedesk_current_user";
 
@@ -95,9 +93,12 @@ export async function apiClient<T>(endpoint: string, options: RequestOptions = {
   }
 
   if (!response.ok) {
-    const message = body?.error?.message || response.statusText || "Request failed";
-    const code = body?.error?.code || `HTTP_${response.status}`;
-    const details = body?.error?.details;
+    const errorBody = body as {
+      error?: { message?: string; code?: string; details?: unknown };
+    } | null;
+    const message = errorBody?.error?.message || response.statusText || "Request failed";
+    const code = errorBody?.error?.code || `HTTP_${response.status}`;
+    const details = errorBody?.error?.details;
     throw new ApiError(message, response.status, code, details);
   }
 

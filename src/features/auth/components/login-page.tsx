@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Eye, EyeOff, GraduationCap, Lock, Mail, ShieldAlert, Sparkles } from "lucide-react";
+import { Eye, EyeOff, GraduationCap, Lock, Mail, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { SCHOOL } from "@/shared/api/mock-data";
-import { DEMO_CREDENTIALS } from "../api";
+import { SCHOOL } from "@/shared/config/school";
 import { useAuth } from "../auth-context";
 
 export function LoginPage() {
@@ -15,10 +14,13 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
+  const [fieldErrors, setFieldErrors] = useState<{
+    email?: string | undefined;
+    password?: string | undefined;
+  }>({});
 
   const validate = () => {
-    const errs: { email?: string; password?: string } = {};
+    const errs: { email?: string | undefined; password?: string | undefined } = {};
     if (!email.trim()) {
       errs.email = "Email address is required";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -48,16 +50,6 @@ export function LoginPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleFillDemo = () => {
-    setEmail(DEMO_CREDENTIALS.email);
-    setPassword(DEMO_CREDENTIALS.password);
-    setFieldErrors({});
-    setError(null);
-    toast.info("Demo credentials loaded", {
-      description: "Click 'Sign In' or modify to test validation.",
-    });
   };
 
   return (
@@ -172,34 +164,6 @@ export function LoginPage() {
               {loading ? "Signing in…" : "Sign In to FeeDesk"}
             </Button>
           </form>
-
-          {/* Demo Credentials Hint */}
-          <div className="mt-6 rounded-lg border border-primary/25 bg-accent/60 p-4 text-xs">
-            <div className="flex items-center justify-between mb-2">
-              <span className="font-semibold text-accent-foreground flex items-center gap-1.5">
-                <Sparkles className="size-3.5 text-primary" />
-                Demo Credentials Hint
-              </span>
-              <button
-                type="button"
-                onClick={handleFillDemo}
-                className="font-semibold text-primary hover:underline hover:opacity-90"
-              >
-                Auto-fill
-              </button>
-            </div>
-            <div className="space-y-1 text-muted-foreground font-mono text-[11px]">
-              <p>
-                Email: <span className="font-bold text-foreground">teacher@feedesk.edu</span>
-              </p>
-              <p>
-                Password: <span className="font-bold text-foreground">password123</span>
-              </p>
-            </div>
-            <p className="mt-2 text-[11px] text-muted-foreground">
-              Role: Accounts Officer (Sana Mirza)
-            </p>
-          </div>
         </div>
 
         <p className="text-center text-xs text-muted-foreground">

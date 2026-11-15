@@ -41,7 +41,7 @@ FeeDesk is designed for a single teacher who signs in and:
 - Voucher status auto-computed at read time using Asia/Karachi timezone (no cron required)
 - Dashboard: total collected/pending, class-wise breakdown, collection rate, payment method split, monthly chart
 - Fee voucher and receipt printing (browser print dialog)
-- Mock data mode (`VITE_USE_MOCKS=true`) for offline development without a backend
+- All student, voucher, payment, month and auth data comes from the backend/Supabase database
 
 ---
 
@@ -58,7 +58,7 @@ prism-campus-ledger/
 │   │   ├── receipts/             # Challan/receipt print dialog
 │   │   └── dashboard/            # Summary cards, charts, api
 │   ├── shared/
-│   │   ├── api/                  # apiClient, mock-db, mock-data
+│   │   ├── api/                  # apiClient, query keys
 │   │   ├── lib/                  # fee-utils.ts (all business calculations), types.ts
 │   │   └── ui/                   # Shared UI components (AppShell, StatCard, etc.)
 │   ├── routes/                   # TanStack Router file-based routes
@@ -144,7 +144,6 @@ Edit `.env` for the frontend:
 
 ```bash
 VITE_API_URL=http://localhost:5000/api/v1
-VITE_USE_MOCKS=false
 ```
 
 ### 4. Set up the database
@@ -196,8 +195,7 @@ Deploy as two separate Vercel projects from the same repository. Deploy the back
 4. Set **Build Command** to `npm run build` (runs `NITRO_PRESET=vercel vite build`).
 5. Leave **Output Directory** default (Vercel automatically detects `.vercel/output`).
 6. Add `VITE_API_URL` pointing to your deployed backend URL: `https://feedesk-api.vercel.app/api/v1`.
-7. Set `VITE_USE_MOCKS` to `false`.
-8. Deploy.
+7. Deploy.
 
 ### Step 3: Update backend CORS
 
@@ -218,7 +216,6 @@ Then redeploy the backend.
 | Variable | Description | Example |
 |---|---|---|
 | `VITE_API_URL` | Base URL of the deployed backend API | `https://feedesk-api.vercel.app/api/v1` |
-| `VITE_USE_MOCKS` | Set to `false` for production | `false` |
 
 ### Backend (Vercel Project: feedesk-api)
 
@@ -416,7 +413,7 @@ For demonstration and reviewing, provision a real teacher account in your Supaba
 | Email | `teacher@feedesk.edu` |
 | Password | `<configured_password>` (e.g. provided securely to reviewer) |
 
-> **Offline Preview Mode:** If reviewing without a live backend or Supabase database, set `VITE_USE_MOCKS=true` in `.env` to explore all UI features with local in-memory mock data.
+> **Database required:** The frontend reads every student, voucher, payment and dashboard record from the backend API. There is no offline/mock mode.
 
 ---
 

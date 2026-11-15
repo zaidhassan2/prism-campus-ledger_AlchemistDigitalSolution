@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { GraduationCap } from "lucide-react";
 import { formatDate, formatPKR, monthLabel } from "@/shared/lib/fee-utils";
-import { SCHOOL } from "@/shared/api/mock-data";
+import { SCHOOL } from "@/shared/config/school";
 import { PaymentMethodBadge } from "@/shared/ui/payment-method";
 import type { Payment, Voucher } from "@/shared/lib/types";
 
@@ -15,7 +15,13 @@ function Row({ k, v }: { k: string; v: ReactNode }) {
 }
 
 /** Printable receipt (when payment given) or fee challan (voucher only). */
-export function FeeDocument({ voucher, payment }: { voucher: Voucher; payment?: Payment }) {
+export function FeeDocument({
+  voucher,
+  payment,
+}: {
+  voucher: Voucher;
+  payment?: Payment | undefined;
+}) {
   const s = voucher.student;
   const r = !!payment;
   const balance = r ? payment!.voucher.remainingBalance : voucher.remainingBalance;

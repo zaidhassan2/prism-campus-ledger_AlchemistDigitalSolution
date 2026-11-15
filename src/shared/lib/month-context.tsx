@@ -1,9 +1,9 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { MONTHS } from "@/shared/api/mock-data";
+import { currentMonth } from "@/shared/lib/fee-utils";
 
 const Ctx = createContext<{ month: string; setMonth: (m: string) => void } | null>(null);
 export function MonthProvider({ children }: { children: ReactNode }) {
-  const [month, setMonth] = useState(MONTHS[MONTHS.length - 1]!);
+  const [month, setMonth] = useState(currentMonth);
   return <Ctx.Provider value={{ month, setMonth }}>{children}</Ctx.Provider>;
 }
 export function useSelectedMonth() {

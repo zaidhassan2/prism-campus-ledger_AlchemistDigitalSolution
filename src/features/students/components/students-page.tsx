@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DataTable } from "@/shared/ui/data-table";
 import { NativeSelect, PageHeader } from "@/shared/ui/form";
-import { CLASSES } from "@/shared/api/mock-data";
 import { formatPKR } from "@/shared/lib/fee-utils";
 import type { Student } from "@/shared/lib/types";
-import { useStudents } from "../hooks";
+import { useClassSections, useStudents } from "../hooks";
 import { StudentFormDialog } from "./student-form-dialog";
 
 export function StudentsPage() {
   const { data, isLoading, error, refetch } = useStudents();
+  const classSections = useClassSections();
   const nav = useNavigate();
   const [q, setQ] = useState("");
   const [cls, setCls] = useState("");
@@ -62,7 +62,7 @@ export function StudentsPage() {
           aria-label="Class filter"
         >
           <option value="">All classes</option>
-          {CLASSES.map((c) => (
+          {classSections.map((c) => (
             <option key={c}>{c}</option>
           ))}
         </NativeSelect>

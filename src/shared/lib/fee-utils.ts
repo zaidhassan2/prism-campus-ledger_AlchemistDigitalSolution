@@ -46,6 +46,16 @@ export function validatePaymentAmount(amount: number, remaining: number): string
   return null;
 }
 
+/** Local calendar date as YYYY-MM-DD (not UTC, so late-evening entries stay on today). */
+export function todayISO() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+/** Local calendar month as YYYY-MM. */
+export function currentMonth() {
+  return todayISO().slice(0, 7);
+}
+
 export function formatPKR(n: number) {
   return "PKR " + Math.round(n).toLocaleString("en-PK");
 }

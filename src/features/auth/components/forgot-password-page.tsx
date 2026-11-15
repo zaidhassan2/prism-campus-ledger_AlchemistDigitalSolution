@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { SCHOOL } from "@/shared/api/mock-data";
+import { SCHOOL } from "@/shared/config/school";
 import { authApi } from "../api";
 import { useAuth } from "../auth-context";
 
@@ -27,7 +27,7 @@ export function ForgotPasswordPage() {
     try {
       const res = await authApi.forgotPassword(email.trim());
       setSentMessage(res.message);
-      toast.success("Reset link sent (demo)", { description: res.message });
+      toast.success("Reset link sent", { description: res.message });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to send reset link");
     } finally {

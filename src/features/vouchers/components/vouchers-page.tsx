@@ -5,8 +5,8 @@ import { Input } from "@/components/ui/input";
 import { DataTable } from "@/shared/ui/data-table";
 import { NativeSelect, PageHeader } from "@/shared/ui/form";
 import { StatusBadge } from "@/shared/ui/status-badge";
-import { CLASSES } from "@/shared/api/mock-data";
 import { useSelectedMonth } from "@/shared/lib/month-context";
+import { useClassSections } from "@/features/students/hooks";
 import { formatDate, formatPKR, monthLabel } from "@/shared/lib/fee-utils";
 import type { Voucher } from "@/shared/lib/types";
 import { PaymentDialog } from "@/features/payments/components/payment-dialog";
@@ -18,6 +18,7 @@ export function VouchersPage() {
   const { month: globalMonth } = useSelectedMonth();
   const { data, isLoading, error, refetch } = useVouchers();
   const { data: months = [] } = useMonths();
+  const classSections = useClassSections();
   const [q, setQ] = useState("");
   const [cls, setCls] = useState("");
   const [pay, setPay] = useState<"all" | "paid" | "unpaid">("all");
@@ -82,7 +83,7 @@ export function VouchersPage() {
           onChange={(e) => setCls(e.target.value)}
         >
           <option value="">All classes</option>
-          {CLASSES.map((c) => (
+          {classSections.map((c) => (
             <option key={c}>{c}</option>
           ))}
         </NativeSelect>

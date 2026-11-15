@@ -3,12 +3,12 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/shared/ui/modal";
 import { Field, NativeSelect } from "@/shared/ui/form";
-import { CLASSES } from "@/shared/api/mock-data";
 import { monthLabel } from "@/shared/lib/fee-utils";
+import { useClassSections } from "@/features/students/hooks";
 import { useGenerateVouchers, useVoucherPreview } from "../hooks";
 
 const MONTH_NAMES = Array.from({ length: 12 }, (_, i) =>
-  new Date(2026, i, 1).toLocaleString("en-US", { month: "long" }),
+  new Date(2000, i, 1).toLocaleString("en-US", { month: "long" }),
 );
 
 export function GenerateVouchersDialog({
@@ -30,6 +30,9 @@ export function GenerateVouchersDialog({
       setCls("");
     }
   }, [open, defaultMonth]);
+  const classSections = useClassSections();
+  const baseYear = Number(defaultMonth.slice(0, 4)) || new Date().getFullYear();
+  const years = [baseYear - 1, baseYear, baseYear + 1].map(String);
   const month = `${yyyy}-${mm}`;
   const preview = useVoucherPreview(month, cls || undefined, open);
   const gen = useGenerateVouchers();
@@ -65,7 +68,7 @@ export function GenerateVouchersDialog({
         </Field>
         <Field label="Year">
           <NativeSelect value={yyyy} onChange={(e) => setYyyy(e.target.value)}>
-            {["2026", "2027"].map((y) => (
+            {years.map((y) => (
               <option key={y}>{y}</option>
             ))}
           </NativeSelect>
@@ -74,7 +77,7 @@ export function GenerateVouchersDialog({
       <Field label="Limit to class (optional)">
         <NativeSelect value={cls} onChange={(e) => setCls(e.target.value)}>
           <option value="">All classes</option>
-          {CLASSES.map((c) => (
+          {classSections.map((c) => (
             <option key={c}>{c}</option>
           ))}
         </NativeSelect>

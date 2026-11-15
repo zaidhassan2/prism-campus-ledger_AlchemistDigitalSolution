@@ -8,7 +8,7 @@ import {
   Printer,
   Users,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import {
   Sidebar,
   SidebarContent,
@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/sidebar";
 import { useSelectedMonth } from "@/shared/lib/month-context";
 import { monthLabel } from "@/shared/lib/fee-utils";
-import { SCHOOL } from "@/shared/api/mock-data";
+import { SCHOOL } from "@/shared/config/school";
 import { useMonths } from "@/features/vouchers/hooks";
 import { useAuth } from "@/features/auth/auth-context";
 import { LoginPage } from "@/features/auth/components/login-page";
@@ -45,8 +45,18 @@ const nav = [
 export function AppShell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (r) => r.location.pathname });
   const { month, setMonth } = useSelectedMonth();
-  const { data: months = [month] } = useMonths();
   const { isAuthenticated, isLoading, authView } = useAuth();
+  const { data: months = [] } = useMonths(isAuthenticated);
+
+  // Once the database months load, fall back to the latest one if the
+  // currently selected month has no data yet.
+  useEffect(() => {
+    if (months.length > 0 && !months.includes(month)) {
+      setMonth(months[months.length - 1]!);
+    }
+  }, [months, month, setMonth]);
+
+  const monthOptions = months.length > 0 ? months : [month];
 
   // Protected route handling: redirect to login if signed out
   if (!isLoading && !isAuthenticated) {
@@ -136,7 +146,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   onChange={(e) => setMonth(e.target.value)}
                   className="w-44"
                 >
-                  {months.map((m) => (
+                  {monthOptions.map((m) => (
                     <option key={m} value={m}>
                       {monthLabel(m)}
                     </option>

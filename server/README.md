@@ -213,7 +213,6 @@ SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 Example root `.env`:
 ```env
 VITE_API_URL=http://localhost:5000/api/v1
-VITE_USE_MOCKS=false
 ```
 
 ### Step 5: Install & Start Server and Client

@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Modal } from "@/shared/ui/modal";
 import { Field, FormInput, NativeSelect } from "@/shared/ui/form";
-import { TODAY } from "@/shared/api/mock-data";
 import {
   formatPKR,
   monthLabel,
   PAYMENT_METHODS,
+  todayISO,
   validatePaymentAmount,
 } from "@/shared/lib/fee-utils";
 import type { Payment, PaymentMethod } from "@/shared/lib/types";
@@ -28,7 +28,7 @@ export function PaymentDialog({
   const create = useCreatePayment();
   const v = vouchers?.find((x) => x.id === voucherId) ?? null;
   const [amount, setAmount] = useState("");
-  const [paymentDate, setPaymentDate] = useState(TODAY);
+  const [paymentDate, setPaymentDate] = useState(todayISO);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("Cash");
   const [notes, setNotes] = useState("");
   const [err, setErr] = useState<string | null>(null);
@@ -38,7 +38,7 @@ export function PaymentDialog({
   useEffect(() => {
     if (voucherId) {
       setAmount(v ? String(v.remainingBalance) : "");
-      setPaymentDate(TODAY);
+      setPaymentDate(todayISO());
       setPaymentMethod("Cash");
       setNotes("");
       setErr(null);

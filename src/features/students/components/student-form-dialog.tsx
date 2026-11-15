@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/shared/ui/modal";
-import { Field, FormInput, NativeSelect } from "@/shared/ui/form";
-import { CLASSES } from "@/shared/api/mock-data";
+import { FormInput } from "@/shared/ui/form";
 import { PK_PHONE } from "@/shared/lib/fee-utils";
 import type { Student } from "@/shared/lib/types";
-import { useSaveStudent } from "../hooks";
+import { useClassSections, useSaveStudent } from "../hooks";
 
 const blank = {
   fullName: "",
@@ -28,6 +27,7 @@ export function StudentFormDialog({
   onOpenChange: (o: boolean) => void;
 }) {
   const save = useSaveStudent();
+  const classSections = useClassSections();
   const [f, setF] = useState<Form>(blank);
   const [errs, setErrs] = useState<Partial<Record<keyof Form, string>>>({});
   useEffect(() => {
@@ -96,14 +96,19 @@ export function StudentFormDialog({
             placeholder="IGS-1050"
             {...bind("rollNumber")}
           />
-          <Field label="Class / Section" error={errs.classSection}>
-            <NativeSelect {...bind("classSection")}>
-              <option value="">Select class</option>
-              {CLASSES.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </NativeSelect>
-          </Field>
+          <FormInput
+            id="classSection"
+            label="Class / Section"
+            error={errs.classSection}
+            placeholder="e.g. Class 6-A"
+            list="class-section-options"
+            {...bind("classSection")}
+          />
+          <datalist id="class-section-options">
+            {classSections.map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
           <FormInput
             id="monthlyFee"
             type="number"

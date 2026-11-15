@@ -31,6 +31,6 @@ use the editor.
 
 ## Architecture
 - Features live in `src/features/<name>/` (api.ts, hooks.ts, components/); shared UI in `src/shared/ui`, so domains stay isolated.
-- Components never call APIs directly: pages use React Query hooks, hooks call `*Api` async functions backed by `src/shared/api/mock-db.ts`, so real HTTP can be swapped in per api.ts.
+- Components never call APIs directly: pages use React Query hooks, hooks call `*Api` async functions in each feature's api.ts, which call the backend via `src/shared/api/client.ts` (no mock data).
 - All business calculations (balance, status, totals, numbering, validation) live in `src/shared/lib/fee-utils.ts` so they can move to the backend.
 - Design tokens (colors, fonts, radii, shadows) live only in `src/styles.css`; dark theme is added by a `.dark` block overriding the same variables.

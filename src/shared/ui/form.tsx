@@ -30,7 +30,10 @@ export function FormInput({
   error,
   id,
   ...props
-}: React.InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string | null }) {
+}: React.InputHTMLAttributes<HTMLInputElement> & {
+  label: string;
+  error?: string | null | undefined;
+}) {
   return (
     <Field label={label} error={error} htmlFor={id}>
       <Input id={id} aria-invalid={!!error} className={cn(error && "border-danger")} {...props} />

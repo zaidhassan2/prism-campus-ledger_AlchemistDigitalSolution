@@ -3,7 +3,8 @@ import { qk } from "@/shared/api/query-keys";
 import { vouchersApi } from "./api";
 
 export const useVouchers = () => useQuery({ queryKey: qk.vouchers, queryFn: vouchersApi.list });
-export const useMonths = () => useQuery({ queryKey: qk.months, queryFn: vouchersApi.months });
+export const useMonths = (enabled = true) =>
+  useQuery({ queryKey: qk.months, queryFn: vouchersApi.months, enabled });
 export const useVoucherPreview = (month: string, classSection?: string, enabled = true) =>
   useQuery({
     queryKey: [...qk.vouchers, "preview", month, classSection ?? ""],

@@ -44,7 +44,7 @@ export function UserMenu() {
         <DropdownMenuLabel className="p-2 font-normal">
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-semibold text-foreground">{user.name}</p>
-            <p className="text-xs text-muted-foreground">{user.email ?? "teacher@feedesk.edu"}</p>
+            <p className="text-xs text-muted-foreground">{user.email}</p>
             <span className="inline-block w-fit rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
               {user.role}
             </span>

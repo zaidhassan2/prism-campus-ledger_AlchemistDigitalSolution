@@ -1,4 +1,4 @@
-import { apiClient, USE_MOCKS } from "@/shared/api/client";
+import { apiClient } from "@/shared/api/client";
 
 export interface DashboardSummary {
   month: string;

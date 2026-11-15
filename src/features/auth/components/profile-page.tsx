@@ -1,19 +1,10 @@
 import { useState } from "react";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  KeyRound,
-  Lock,
-  ShieldCheck,
-  User,
-} from "lucide-react";
+import { ArrowLeft, CheckCircle2, Eye, EyeOff, KeyRound, Lock, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { SCHOOL } from "@/shared/api/mock-data";
+import { SCHOOL } from "@/shared/config/school";
 import { initials } from "@/shared/lib/fee-utils";
 import { authApi } from "../api";
 import { useAuth } from "../auth-context";
@@ -56,7 +47,7 @@ export function ProfilePage() {
       setNewPassword("");
       setConfirmPassword("");
       toast.success("Password changed successfully", {
-        description: "Your credentials have been updated (mock simulation).",
+        description: "Your credentials have been updated.",
       });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to change password");
@@ -88,15 +79,11 @@ export function ProfilePage() {
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-bold tracking-tight text-foreground">{user?.name}</h2>
-            <p className="text-sm text-muted-foreground">{user?.email ?? "teacher@feedesk.edu"}</p>
+            <p className="text-sm text-muted-foreground">{user?.email}</p>
             <div className="mt-2 flex flex-wrap gap-2 text-xs">
               <span className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-2 py-0.5 font-semibold text-primary">
                 <ShieldCheck className="size-3.5" />
                 {user?.role}
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-muted-foreground">
-                <User className="size-3.5" />
-                Staff ID: ACC-2026-08
               </span>
               <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-muted-foreground">
                 {SCHOOL.name}
@@ -106,20 +93,16 @@ export function ProfilePage() {
         </div>
       </div>
 
-      {/* Change Password Form (Mock) */}
+      {/* Change Password Form */}
       <div className="surface p-6 sm:p-8">
         <div className="mb-6 flex items-start justify-between">
           <div>
             <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-foreground">
               <KeyRound className="size-5 text-primary" />
-              Change Password (Mock)
+              Change Password
             </h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              Update your staff account password. Demo current password is{" "}
-              <code className="rounded bg-muted px-1 py-0.5 font-mono text-primary">
-                password123
-              </code>
-              .
+              Update your staff account password.
             </p>
           </div>
         </div>
@@ -154,7 +137,7 @@ export function ProfilePage() {
               <Input
                 id="curr-password"
                 type={showCurrent ? "text" : "password"}
-                placeholder="password123"
+                placeholder="Enter current password"
                 value={currentPassword}
                 onChange={(e) => {
                   setCurrentPassword(e.target.value);
