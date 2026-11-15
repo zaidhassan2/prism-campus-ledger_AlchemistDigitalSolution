@@ -137,8 +137,79 @@
 }
 
 @media print {
-  body * { visibility: hidden !important; }
-  .print-area, .print-area * { visibility: visible !important; }
-  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; box-shadow: none !important; border: none !important; }
-  @page { size: A4; margin: 14mm; }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  /* Remove the app layout so only the printable document paginates. */
+  [data-app-root] {
+    display: none !important;
+  }
+
+  /* Hide everything except the printable document. */
+  body * {
+    visibility: hidden !important;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+
+  /* The modal is fixed, centered, translated and scrollable. Undo all of that
+     so the document can flow naturally across full pages. */
+  [role="dialog"] {
+    position: static !important;
+    inset: auto !important;
+    --tw-translate-x: 0 !important;
+    --tw-translate-y: 0 !important;
+    translate: none !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  /* Hide the dialog title, close button and print/PDF buttons. */
+  [role="dialog"] > :not(.print-area) {
+    display: none !important;
+  }
+
+  .print-area {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-area * {
+    border-color: currentColor !important;
+  }
+  .print-area .text-muted-foreground {
+    color: #4b5563 !important;
+  }
 }

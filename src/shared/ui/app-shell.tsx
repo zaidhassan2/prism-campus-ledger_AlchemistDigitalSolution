@@ -78,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         : (nav.find((n) => isActive(n.url))?.title ?? "Dashboard");
 
   return (
-    <SidebarProvider>
+    <SidebarProvider data-app-root>
       <div className="flex min-h-screen w-full">
         {/* Sidebar */}
         <Sidebar
