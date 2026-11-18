@@ -12,15 +12,23 @@ describe("fee rules", () => {
   });
   it("status: paid, partial, overdue, pending", () => {
     const due = "2026-11-10";
+    // Full payment -> Paid regardless of date
     expect(voucherStatus({ amount: 100, paidAmount: 100, dueDate: due }, "2026-11-20")).toBe(
       "Paid",
     );
+    // Partial payment after due date -> Overdue
     expect(voucherStatus({ amount: 100, paidAmount: 40, dueDate: due }, "2026-11-20")).toBe(
+      "Overdue",
+    );
+    // Partial payment before due date -> Partial
+    expect(voucherStatus({ amount: 100, paidAmount: 40, dueDate: due }, "2026-11-05")).toBe(
       "Partial",
     );
+    // Unpaid after due date -> Overdue
     expect(voucherStatus({ amount: 100, paidAmount: 0, dueDate: due }, "2026-11-20")).toBe(
       "Overdue",
     );
+    // Unpaid before due date -> Pending
     expect(voucherStatus({ amount: 100, paidAmount: 0, dueDate: due }, "2026-11-05")).toBe(
       "Pending",
     );

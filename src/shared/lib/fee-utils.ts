@@ -12,9 +12,9 @@ export function voucherStatus(
   v: Pick<VoucherRecord, "amount" | "paidAmount" | "dueDate">,
   today: string,
 ): VoucherStatus {
-  if (v.paidAmount >= v.amount) return "Paid";
-  if (v.paidAmount > 0) return "Partial";
+  if (v.paidAmount >= v.amount && v.amount > 0) return "Paid";
   if (today > v.dueDate) return "Overdue";
+  if (v.paidAmount > 0) return "Partial";
   return "Pending";
 }
 
@@ -28,7 +28,7 @@ export function monthTotals(vouchers: Pick<VoucherRecord, "amount" | "paidAmount
   return {
     expected,
     collected,
-    pending: expected - collected,
+    pending: Math.max(0, expected - collected),
     percent: expected ? Math.round((collected / expected) * 100) : 0,
   };
 }

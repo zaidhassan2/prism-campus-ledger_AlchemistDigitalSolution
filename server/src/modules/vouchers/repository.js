@@ -16,6 +16,7 @@ export function mapVoucherRow(row) {
     year: row.year,
     amount,
     paidAmount,
+    remainingBalance: Math.max(0, amount - paidAmount),
     dueDate: typeof row.due_date === "string" ? row.due_date.slice(0, 10) : row.due_date,
     status: row.status,
     createdAt: row.created_at,
