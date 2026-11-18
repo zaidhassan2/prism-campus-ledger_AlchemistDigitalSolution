@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { ArrowLeft, CheckCircle2, GraduationCap, Mail } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SCHOOL } from "@/shared/config/school";
+import { BrandLogoBadge } from "@/shared/ui/brand-logo";
 import { authApi } from "../api";
 import { useAuth } from "../auth-context";
 
@@ -39,9 +40,7 @@ export function ForgotPasswordPage() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-8">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-primary text-primary-foreground shadow-raised">
-            <GraduationCap className="size-8" />
-          </div>
+          <BrandLogoBadge size="lg" className="mx-auto" />
           <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-foreground">
             FeeDesk Campus Ledger
           </h1>

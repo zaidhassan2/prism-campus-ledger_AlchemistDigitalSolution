@@ -3,7 +3,6 @@ import {
   CalendarDays,
   CreditCard,
   FileText,
-  GraduationCap,
   LayoutDashboard,
   Printer,
   Users,
@@ -33,6 +32,7 @@ import { ForgotPasswordPage } from "@/features/auth/components/forgot-password-p
 import { ProfilePage } from "@/features/auth/components/profile-page";
 import { UserMenu } from "@/features/auth/components/user-menu";
 import { NativeSelect } from "./form";
+import { BrandLogoBadge } from "./brand-logo";
 
 const nav = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
@@ -87,9 +87,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <SidebarHeader className="px-3 py-4">
             <div className="flex items-center gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-gradient-primary text-primary-foreground shadow-raised">
-                <GraduationCap className="size-5" />
-              </span>
+              <BrandLogoBadge size="sm" />
               <div className="min-w-0 group-data-[collapsible=icon]:hidden">
                 <p className="truncate font-display text-sm font-semibold text-sidebar-accent-foreground">
                   FeeDesk

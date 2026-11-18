@@ -18,7 +18,7 @@ import { ForgotPasswordPage } from "@/features/auth/components/forgot-password-p
 import { ProfilePage } from "@/features/auth/components/profile-page";
 import { MonthProvider } from "@/shared/lib/month-context";
 import { AppShell } from "@/shared/ui/app-shell";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { reportAppError } from "../lib/error-reporting";
 
 function NotFoundComponent() {
   if (typeof window !== "undefined") {
@@ -53,7 +53,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reportAppError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
@@ -100,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "Track student fees, generate vouchers and collect payments.",
       },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "FeeDesk" },
       { property: "og:title", content: "FeeDesk — School Fee Management" },
       {
         property: "og:description",
@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@FeeDesk" },
     ],
     links: [
       {
@@ -120,6 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap",
       },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),

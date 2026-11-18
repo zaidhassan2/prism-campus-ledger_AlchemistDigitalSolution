@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { GraduationCap } from "lucide-react";
 import { formatDate, formatPKR, monthLabel } from "@/shared/lib/fee-utils";
 import { SCHOOL } from "@/shared/config/school";
 import { PaymentMethodBadge } from "@/shared/ui/payment-method";
+import { BrandLogoIcon } from "@/shared/ui/brand-logo";
 import type { Payment, Voucher } from "@/shared/lib/types";
 
 function Row({ k, v }: { k: string; v: ReactNode }) {
@@ -29,8 +29,8 @@ export function FeeDocument({
     <div className="print-area rounded-xl border bg-card p-8">
       <div className="flex items-start justify-between border-b-2 border-foreground pb-4">
         <div className="flex items-center gap-3">
-          <span className="grid size-12 place-items-center rounded-lg border-2 border-dashed text-muted-foreground">
-            <GraduationCap />
+          <span className="grid size-12 place-items-center rounded-xl bg-primary/10 text-primary border border-primary/20 p-2 shadow-xs">
+            <BrandLogoIcon size={32} />
           </span>
           <div>
             <p className="font-display text-lg font-bold">{SCHOOL.name}</p>
