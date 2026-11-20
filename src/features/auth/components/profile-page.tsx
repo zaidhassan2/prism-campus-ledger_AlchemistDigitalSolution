@@ -72,14 +72,14 @@ export function ProfilePage() {
       </div>
 
       {/* Profile Overview Card */}
-      <div className="surface p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-5">
-          <span className="grid size-16 place-items-center rounded-2xl bg-gradient-primary font-display text-2xl font-bold text-primary-foreground shadow-raised">
+      <div className="surface p-4 sm:p-6 md:p-8">
+        <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+          <span className="grid size-14 sm:size-16 shrink-0 place-items-center rounded-2xl bg-gradient-primary font-display text-xl sm:text-2xl font-bold text-primary-foreground shadow-raised">
             {user?.name ? initials(user.name) : "SM"}
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-bold tracking-tight text-foreground">{user?.name}</h2>
-            <p className="text-sm text-muted-foreground">{user?.email}</p>
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground truncate">{user?.name}</h2>
+            <p className="text-xs sm:text-sm text-muted-foreground truncate">{user?.email}</p>
             <div className="mt-2 flex flex-wrap gap-2 text-xs">
               <span className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-2 py-0.5 font-semibold text-primary">
                 <ShieldCheck className="size-3.5" />
@@ -94,7 +94,7 @@ export function ProfilePage() {
       </div>
 
       {/* Change Password Form */}
-      <div className="surface p-6 sm:p-8">
+      <div className="surface p-4 sm:p-6 md:p-8">
         <div className="mb-6 flex items-start justify-between">
           <div>
             <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-foreground">
@@ -217,12 +217,12 @@ export function ProfilePage() {
             </div>
           </div>
 
-          <div className="pt-2 flex gap-3">
-            <Button type="submit" disabled={loading}>
-              {loading ? "Updating password…" : "Update Password"}
-            </Button>
-            <Button type="button" variant="outline" onClick={closeProfile}>
+          <div className="pt-2 flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3">
+            <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={closeProfile}>
               Cancel
+            </Button>
+            <Button type="submit" className="w-full sm:w-auto" disabled={loading}>
+              {loading ? "Updating password…" : "Update Password"}
             </Button>
           </div>
         </form>

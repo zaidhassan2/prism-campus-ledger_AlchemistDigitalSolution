@@ -17,11 +17,11 @@ export function PrintActions() {
   };
 
   return (
-    <div className="flex justify-end gap-2">
-      <Button variant="outline" onClick={handleDownloadPdf}>
+    <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
+      <Button variant="outline" className="w-full sm:w-auto" onClick={handleDownloadPdf}>
         <Download /> Download PDF
       </Button>
-      <Button onClick={handlePrint}>
+      <Button className="w-full sm:w-auto" onClick={handlePrint}>
         <Printer /> Print
       </Button>
     </div>

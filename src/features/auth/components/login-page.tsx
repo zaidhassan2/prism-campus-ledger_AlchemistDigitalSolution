@@ -66,7 +66,7 @@ export function LoginPage() {
         </div>
 
         {/* Login Card */}
-        <div className="surface p-6 shadow-card sm:p-8">
+        <div className="surface p-5 sm:p-8 shadow-card">
           <div className="mb-6">
             <h2 className="text-lg font-semibold text-foreground">Sign In</h2>
             <p className="text-xs text-muted-foreground">

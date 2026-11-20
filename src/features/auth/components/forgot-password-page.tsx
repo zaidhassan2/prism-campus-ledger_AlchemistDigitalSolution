@@ -47,7 +47,7 @@ export function ForgotPasswordPage() {
           <p className="mt-1 text-sm text-muted-foreground">{SCHOOL.name}</p>
         </div>
 
-        <div className="surface p-6 shadow-card sm:p-8">
+        <div className="surface p-5 sm:p-8 shadow-card">
           {sentMessage ? (
             <div className="text-center space-y-4 py-2">
               <CheckCircle2 className="mx-auto size-12 text-success" />

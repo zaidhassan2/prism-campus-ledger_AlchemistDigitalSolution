@@ -41,43 +41,43 @@ export function StudentDetailPage({ id }: { id: string }) {
       >
         <ArrowLeft className="size-4" /> All students
       </Link>
-      <div className="surface flex flex-wrap items-center gap-5 p-6">
-        <span className="grid size-16 place-items-center rounded-2xl bg-gradient-primary font-display text-xl font-semibold text-primary-foreground shadow-raised">
+      <div className="surface flex flex-wrap items-center gap-4 sm:gap-5 p-4 sm:p-6">
+        <span className="grid size-14 sm:size-16 shrink-0 place-items-center rounded-2xl bg-gradient-primary font-display text-lg sm:text-xl font-semibold text-primary-foreground shadow-raised">
           {initials(s.fullName)}
         </span>
-        <div className="flex-1">
-          <h2 className="text-xl font-semibold">{s.fullName}</h2>
-          <p className="text-sm text-muted-foreground">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg sm:text-xl font-semibold truncate">{s.fullName}</h2>
+          <p className="text-xs sm:text-sm text-muted-foreground truncate">
             {s.rollNumber} · {s.classSection} · {formatPKR(s.monthlyFee)}/month
           </p>
-          <div className="mt-2 flex flex-wrap gap-4 text-sm text-muted-foreground">
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-xs sm:text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <User className="size-4" />
-              {s.guardianName}
+              <User className="size-3.5 sm:size-4 shrink-0" />
+              <span className="truncate">{s.guardianName}</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Phone className="size-4" />
-              {s.guardianContact}
+              <Phone className="size-3.5 sm:size-4 shrink-0" />
+              <span className="tabular">{s.guardianContact}</span>
             </span>
           </div>
         </div>
-        <div className="flex gap-6 text-right">
+        <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-4 sm:gap-6 border-t sm:border-0 pt-3 sm:pt-0 text-left sm:text-right">
           <div>
             <p className="text-xs text-muted-foreground">Total paid</p>
-            <p className="font-display text-lg font-semibold tabular text-success">
+            <p className="font-display text-base sm:text-lg font-semibold tabular text-success">
               {formatPKR(t.collected)}
             </p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Outstanding</p>
-            <p className="font-display text-lg font-semibold tabular text-danger">
+            <p className="font-display text-base sm:text-lg font-semibold tabular text-danger">
               {formatPKR(t.pending)}
             </p>
           </div>
+          <Button variant="outline" size="sm" className="sm:size-default" onClick={() => setEdit(true)}>
+            <Pencil className="size-3.5 sm:size-4" /> Edit
+          </Button>
         </div>
-        <Button variant="outline" onClick={() => setEdit(true)}>
-          <Pencil /> Edit
-        </Button>
       </div>
       <h3 className="font-semibold">Fee History</h3>
       <DataTable

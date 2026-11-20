@@ -130,9 +130,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         {/* Main Content Area */}
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur md:px-6">
+          <header className="sticky top-0 z-20 flex h-16 items-center gap-2.5 sm:gap-3 border-b bg-background/85 px-3 sm:px-4 backdrop-blur md:px-6">
             <SidebarTrigger />
-            <h1 className="flex-1 truncate text-lg font-semibold">{title}</h1>
+            <h1 className="flex-1 min-w-0 truncate text-base sm:text-lg font-semibold">{title}</h1>
 
             {/* Top Bar Month Selector (when not in profile view) */}
             {authView !== "profile" && (
@@ -142,7 +142,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   aria-label="Select month"
                   value={month}
                   onChange={(e) => setMonth(e.target.value)}
-                  className="w-44"
+                  className="w-32 sm:w-44 text-xs sm:text-sm"
                 >
                   {monthOptions.map((m) => (
                     <option key={m} value={m}>
@@ -154,7 +154,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
           </header>
 
-          <main className="flex-1 p-4 md:p-6 lg:p-8">
+          <main className="flex-1 p-3.5 sm:p-6 lg:p-8">
             {authView === "profile" ? <ProfilePage /> : children}
           </main>
         </div>

@@ -81,32 +81,34 @@ export function DataTable<T>({
         {rows.length === 0 && <EmptyState message={empty} />}
       </div>
       {rows.length > 0 && (
-        <div className="flex items-center justify-between border-t px-4 py-3 text-sm text-muted-foreground">
-          <span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-muted-foreground">
+          <span className="truncate">
             Showing {page * pageSize + 1}–{Math.min(rows.length, (page + 1) * pageSize)} of{" "}
             {rows.length}
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <Button
               variant="outline"
               size="icon"
+              className="size-8 sm:size-9"
               disabled={page === 0}
               onClick={() => setPage(page - 1)}
               aria-label="Previous page"
             >
-              <ChevronLeft />
+              <ChevronLeft className="size-4" />
             </Button>
-            <span className="tabular">
+            <span className="tabular px-1">
               {page + 1} / {pages}
             </span>
             <Button
               variant="outline"
               size="icon"
+              className="size-8 sm:size-9"
               disabled={page >= pages - 1}
               onClick={() => setPage(page + 1)}
               aria-label="Next page"
             >
-              <ChevronRight />
+              <ChevronRight className="size-4" />
             </Button>
           </div>
         </div>

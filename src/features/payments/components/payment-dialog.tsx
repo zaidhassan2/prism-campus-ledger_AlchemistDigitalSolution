@@ -85,15 +85,15 @@ export function PaymentDialog({
         title={done ? "Payment saved" : "Collect Payment"}
         description={`${s.fullName} · ${s.rollNumber} · ${s.classSection}`}
       >
-        <div className="grid grid-cols-3 gap-2 rounded-lg bg-muted p-3 text-center">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 rounded-lg bg-muted p-2.5 sm:p-3 text-center">
           {[
             ["Month", monthLabel(v.month)],
             ["Total", formatPKR(v.amount)],
             ["Already paid", formatPKR(v.paidAmount)],
           ].map(([k, val]) => (
-            <div key={k}>
-              <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{k}</p>
-              <p className="text-sm font-semibold tabular">{val}</p>
+            <div key={k} className="min-w-0">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-wide text-muted-foreground truncate">{k}</p>
+              <p className="text-xs sm:text-sm font-semibold tabular truncate">{val}</p>
             </div>
           ))}
         </div>
@@ -110,11 +110,11 @@ export function PaymentDialog({
               <p className="text-sm text-muted-foreground">Receipt Number</p>
               <p className="font-display text-xl font-semibold">{done.receiptNo}</p>
             </div>
-            <div className="flex justify-center gap-2">
-              <Button variant="outline" onClick={onClose}>
+            <div className="flex flex-col-reverse sm:flex-row justify-center gap-2">
+              <Button variant="outline" className="w-full sm:w-auto" onClick={onClose}>
                 Close
               </Button>
-              <Button onClick={() => setPrinting(true)}>
+              <Button className="w-full sm:w-auto" onClick={() => setPrinting(true)}>
                 <Printer /> Print Receipt
               </Button>
             </div>
@@ -162,11 +162,11 @@ export function PaymentDialog({
                 placeholder="e.g. Paid by father at counter"
               />
             </Field>
-            <div className="flex justify-end gap-2">
-              <Button type="button" variant="outline" onClick={onClose}>
+            <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-1">
+              <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={onClose}>
                 Cancel
               </Button>
-              <Button type="submit" disabled={create.isPending}>
+              <Button type="submit" className="w-full sm:w-auto" disabled={create.isPending}>
                 {create.isPending ? "Saving…" : "Save Payment"}
               </Button>
             </div>

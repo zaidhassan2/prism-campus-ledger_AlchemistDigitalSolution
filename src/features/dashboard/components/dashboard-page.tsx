@@ -22,12 +22,12 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-hero p-6 text-primary-foreground shadow-float md:p-8">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-hero p-5 sm:p-6 md:p-8 text-primary-foreground shadow-float">
         <div className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-primary-glow/30 blur-3xl" />
-        <div className="relative flex flex-wrap items-center justify-between gap-6">
+        <div className="relative flex flex-wrap items-center justify-between gap-4 sm:gap-6">
           <div>
             <p className="text-sm opacity-80">{monthLabel(month)} collection</p>
-            <p className="mt-1 font-display text-3xl font-semibold tabular md:text-4xl">
+            <p className="mt-1 font-display text-2xl sm:text-3xl font-semibold tabular md:text-4xl">
               {isLoading ? "…" : formatPKR(t.collected)}
             </p>
             <p className="mt-1 text-sm opacity-80">of {formatPKR(t.expected)} expected</p>
@@ -47,7 +47,7 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           loading={isLoading}
           label="Total Expected Fee"
@@ -82,12 +82,12 @@ export function DashboardPage() {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-5">
-        <div className="surface p-5 xl:col-span-3">
+        <div className="surface p-4 sm:p-5 xl:col-span-3 min-w-0">
           <h3 className="font-semibold">Collected vs Pending</h3>
           <p className="text-xs text-muted-foreground">By month</p>
-          <div className="mt-4 h-64">
+          <div className="mt-4 h-64 min-w-0 w-full">
             {data && (
-              <ResponsiveContainer>
+              <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.chart} barGap={6}>
                   <CartesianGrid vertical={false} stroke="var(--border)" />
                   <XAxis dataKey="name" tickLine={false} axisLine={false} fontSize={12} />
@@ -112,7 +112,7 @@ export function DashboardPage() {
             )}
           </div>
         </div>
-        <div className="surface p-5 xl:col-span-2">
+        <div className="surface p-4 sm:p-5 xl:col-span-2 min-w-0">
           <div className="flex items-center justify-between">
             <h3 className="font-semibold">Top Defaulters</h3>
             <Link to="/vouchers" className="text-xs font-semibold text-primary">
@@ -121,19 +121,25 @@ export function DashboardPage() {
           </div>
           <ul className="mt-3 divide-y">
             {data?.defaulters.slice(0, 6).map((v) => (
-              <li key={v.id} className="flex items-center gap-3 py-2.5">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold">
+              <li key={v.id} className="flex items-center gap-2.5 sm:gap-3 py-2.5">
+                <span className="grid size-8 sm:size-9 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold">
                   {initials(v.student.fullName)}
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{v.student.fullName}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-muted-foreground truncate">
                     {v.student.classSection} ·{" "}
-                    <span className="tabular text-danger">{formatPKR(v.remainingBalance)}</span>
+                    <span className="tabular text-danger font-medium">{formatPKR(v.remainingBalance)}</span>
                   </p>
                 </div>
-                <Button size="sm" variant="outline" onClick={() => setCollect(v.id)}>
-                  Collect Payment
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="shrink-0 text-xs px-2.5 sm:px-3"
+                  onClick={() => setCollect(v.id)}
+                >
+                  <span className="hidden sm:inline">Collect Payment</span>
+                  <span className="sm:hidden">Collect</span>
                 </Button>
               </li>
             ))}

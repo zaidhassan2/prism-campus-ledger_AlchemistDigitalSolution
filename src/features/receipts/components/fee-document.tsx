@@ -26,21 +26,21 @@ export function FeeDocument({
   const r = !!payment;
   const balance = r ? payment!.voucher.remainingBalance : voucher.remainingBalance;
   return (
-    <div className="print-area rounded-xl border bg-card p-8">
-      <div className="flex items-start justify-between border-b-2 border-foreground pb-4">
+    <div className="print-area rounded-xl border bg-card p-4 sm:p-6 md:p-8">
+      <div className="flex flex-col sm:flex-row items-start justify-between gap-3 border-b-2 border-foreground pb-4">
         <div className="flex items-center gap-3">
-          <span className="grid size-12 place-items-center rounded-xl bg-primary/10 text-primary border border-primary/20 p-2 shadow-xs">
-            <BrandLogoIcon size={32} />
+          <span className="grid size-11 sm:size-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary border border-primary/20 p-2 shadow-xs">
+            <BrandLogoIcon size={30} />
           </span>
-          <div>
-            <p className="font-display text-lg font-bold">{SCHOOL.name}</p>
-            <p className="text-xs text-muted-foreground">
+          <div className="min-w-0">
+            <p className="font-display text-base sm:text-lg font-bold truncate">{SCHOOL.name}</p>
+            <p className="text-xs text-muted-foreground truncate">
               {SCHOOL.address} · {SCHOOL.phone}
             </p>
           </div>
         </div>
-        <div className="text-right">
-          <p className="font-display text-sm font-bold uppercase tracking-widest">
+        <div className="text-left sm:text-right w-full sm:w-auto">
+          <p className="font-display text-xs sm:text-sm font-bold uppercase tracking-widest">
             {r ? "Fee Receipt" : "Fee Challan"}
           </p>
           <p className="text-xs text-muted-foreground">

@@ -24,22 +24,22 @@ export function StatCard({
   loading?: boolean;
 }) {
   return (
-    <div className="surface lift p-5">
-      <div className="flex items-start justify-between">
-        <p className="text-sm font-medium text-muted-foreground">{label}</p>
+    <div className="surface lift p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-xs sm:text-sm font-medium text-muted-foreground">{label}</p>
         <span
           className={cn(
-            "grid size-10 place-items-center rounded-lg shadow-sm ring-1 ring-inset ring-border",
+            "grid size-9 sm:size-10 shrink-0 place-items-center rounded-lg shadow-sm ring-1 ring-inset ring-border",
             tones[tone],
           )}
         >
-          <Icon className="size-5" />
+          <Icon className="size-4 sm:size-5" />
         </span>
       </div>
       {loading ? (
-        <div className="mt-3 h-8 w-32 animate-pulse rounded bg-muted" />
+        <div className="mt-2.5 sm:mt-3 h-8 w-32 animate-pulse rounded bg-muted" />
       ) : (
-        <p className="mt-3 font-display text-2xl font-semibold tabular">{value}</p>
+        <p className="mt-2.5 sm:mt-3 font-display text-xl sm:text-2xl font-semibold tabular truncate">{value}</p>
       )}
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
     </div>

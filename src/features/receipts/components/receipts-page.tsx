@@ -56,21 +56,22 @@ export function ReceiptsPage() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-lg border bg-muted p-1 text-sm font-medium">
+        <div className="flex w-full sm:w-auto rounded-lg border bg-muted p-1 text-sm font-medium">
           <button
             type="button"
             onClick={() => {
               setTab("receipt");
               setQ("");
             }}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+            className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
               tab === "receipt"
                 ? "bg-card text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Printer className="size-3.5" />
-            Recent Receipts ({pq.data?.length ?? 0})
+            <span>Recent Receipts</span>
+            <span className="opacity-75">({pq.data?.length ?? 0})</span>
           </button>
           <button
             type="button"
@@ -78,14 +79,15 @@ export function ReceiptsPage() {
               setTab("challan");
               setQ("");
             }}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+            className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
               tab === "challan"
                 ? "bg-card text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <FileText className="size-3.5" />
-            Unpaid Fee Challans ({challans.length})
+            <span>Unpaid Challans</span>
+            <span className="opacity-75">({challans.length})</span>
           </button>
         </div>
 

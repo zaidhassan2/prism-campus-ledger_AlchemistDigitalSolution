@@ -34,7 +34,7 @@ export function PaymentsPage() {
         title="Payments History"
         subtitle={`${rows?.length ?? 0} payments · ${formatPKR(total)}`}
       />
-      <div className="surface mb-4 grid gap-4 p-4 sm:grid-cols-4">
+      <div className="surface mb-4 grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 p-3.5 sm:p-4">
         <Field label="From">
           <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
         </Field>

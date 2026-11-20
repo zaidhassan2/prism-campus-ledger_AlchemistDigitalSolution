@@ -45,8 +45,8 @@ export function StudentsPage() {
           </Button>
         }
       />
-      <div className="mb-4 flex flex-wrap gap-3">
-        <div className="relative min-w-60 flex-1">
+      <div className="mb-4 flex flex-wrap gap-2.5 sm:gap-3">
+        <div className="relative min-w-full sm:min-w-60 flex-1">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             className="bg-card pl-9"
@@ -56,7 +56,7 @@ export function StudentsPage() {
           />
         </div>
         <NativeSelect
-          className="w-48"
+          className="w-full sm:w-48"
           value={cls}
           onChange={(e) => setCls(e.target.value)}
           aria-label="Class filter"

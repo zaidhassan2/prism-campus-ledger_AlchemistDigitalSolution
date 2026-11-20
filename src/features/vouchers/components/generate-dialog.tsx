@@ -92,11 +92,11 @@ export function GenerateVouchersDialog({
           {cls && ` · ${cls}`}
         </p>
       </div>
-      <div className="flex justify-end gap-2">
-        <Button variant="outline" onClick={() => onOpenChange(false)}>
+      <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-1">
+        <Button variant="outline" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
           Cancel
         </Button>
-        <Button onClick={run} disabled={gen.isPending || !preview.data}>
+        <Button className="w-full sm:w-auto" onClick={run} disabled={gen.isPending || !preview.data}>
           {gen.isPending ? "Generating…" : "Generate Vouchers"}
         </Button>
       </div>

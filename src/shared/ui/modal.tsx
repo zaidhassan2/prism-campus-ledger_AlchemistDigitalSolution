@@ -26,7 +26,10 @@ export function Modal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className={cn("max-h-[92vh] overflow-y-auto", size === "lg" ? "max-w-3xl" : "max-w-lg")}
+        className={cn(
+          "w-[calc(100%-1.5rem)] sm:w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6",
+          size === "lg" ? "max-w-3xl" : "max-w-lg",
+        )}
       >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>

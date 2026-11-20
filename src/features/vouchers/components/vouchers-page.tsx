@@ -53,8 +53,8 @@ export function VouchersPage() {
           </Button>
         }
       />
-      <div className="mb-4 flex flex-wrap gap-3">
-        <div className="relative min-w-60 flex-1">
+      <div className="mb-4 flex flex-wrap gap-2.5 sm:gap-3">
+        <div className="relative min-w-full sm:min-w-60 flex-1">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             className="bg-card pl-9"
@@ -65,7 +65,7 @@ export function VouchersPage() {
         </div>
         <NativeSelect
           aria-label="Month"
-          className="w-44"
+          className="w-[calc(50%-0.35rem)] sm:w-auto sm:flex-1 md:w-44"
           value={m}
           onChange={(e) => setMonth(e.target.value)}
         >
@@ -78,7 +78,7 @@ export function VouchersPage() {
         </NativeSelect>
         <NativeSelect
           aria-label="Class"
-          className="w-40"
+          className="w-[calc(50%-0.35rem)] sm:w-auto sm:flex-1 md:w-36"
           value={cls}
           onChange={(e) => setCls(e.target.value)}
         >
@@ -89,7 +89,7 @@ export function VouchersPage() {
         </NativeSelect>
         <NativeSelect
           aria-label="Payment status"
-          className="w-36"
+          className="w-full sm:w-auto sm:flex-1 md:w-32"
           value={pay}
           onChange={(e) => setPay(e.target.value as typeof pay)}
         >
